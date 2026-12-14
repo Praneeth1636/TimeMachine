@@ -1,0 +1,23 @@
+{
+  "name": "@timemachine/viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10",
+    "@react-three/fiber": "^9",
+    "@tailwindcss/vite": "^4",
+    "tailwindcss": "^4",
+    "d3-hierarchy": "^3",
+    "lucide-react": "^0.562",
+    "motion": "^12",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": "^0.182",
+    "zustand": "^5",
+    "@fontsource-variable/inter": "^5"
+  }
+}

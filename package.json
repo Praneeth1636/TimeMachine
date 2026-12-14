@@ -1,0 +1,71 @@
+{
+  "name": "repo-time-machine",
+  "version": "0.1.0",
+  "description": "Explore local Git history as an interactive 3D city.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Built by Two",
+  "keywords": [
+    "git",
+    "visualization",
+    "code-city",
+    "cli",
+    "repository",
+    "threejs"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "repo-time-machine": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "ARCHITECTURE.md",
+    "BENCHMARKS.md",
+    "CONTRIBUTING.md",
+    "RELEASE.md",
+    "docs/screenshots/main-city.png"
+  ],
+  "workspaces": [
+    "packages/viewer"
+  ],
+  "scripts": {
+    "build": "npm run build:cli && npm run build -w @timemachine/viewer",
+    "build:cli": "tsc -p tsconfig.cli.json && node scripts/executable.mjs",
+    "dev": "npm run dev -w @timemachine/viewer",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.cli.json --noEmit",
+    "lint": "eslint src packages/viewer/src tests scripts",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "benchmark": "node scripts/benchmark.mjs",
+    "package:check": "node scripts/package-check.mjs",
+    "prepack": "npm run build",
+    "preview": "vite preview packages/viewer --config packages/viewer/vite.config.ts --host 127.0.0.1"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/test": "^1.56",
+    "@types/d3-hierarchy": "^3",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.182",
+    "eslint": "^9",
+    "globals": "^16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8",
+    "vite": "^7.3",
+    "vitest": "^4"
+  },
+  "bundleDependencies": [
+    "commander"
+  ]
+}
